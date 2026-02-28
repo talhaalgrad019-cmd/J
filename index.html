@@ -1,0 +1,1180 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اكاديميه الملك — الأكاديمية الملكية الرسمية</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.roblox.com/games/101042568048095/unnamed" />
+  <meta property="og:title" content="اكاديميه الملك — الأكاديمية الملكية الرسمية على Roblox" />
+  <meta property="og:description" content="بيئة ملكية نخبوية داخل Roblox — مبنية على الانضباط والتطور والتحدي الحقيقي." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="description" content="اكاديميه الملك — الأكاديمية الملكية الرسمية على Roblox." />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --gold:#FFD700; --gold-light:#FFE55C; --gold-mid:#FFC300; --gold-dark:#C8960C; --gold-deep:#8B6914;
+      --black:#000; --dark-0:#050505; --dark-1:#090909; --dark-2:#0E0E0E; --dark-3:#141414;
+      --dark-4:#1A1A1A; --dark-5:#212121; --dark-6:#2A2A2A;
+      --light:#F2F0EB; --light-muted:#C8C4BC; --muted:#8A8680; --muted-dim:#555350;
+      --radius-sm:8px; --radius-md:14px; --radius-lg:22px; --radius-xl:32px;
+      --ease-spring:cubic-bezier(0.34,1.56,0.64,1); --ease-smooth:cubic-bezier(0.16,1,0.3,1); --ease-out:cubic-bezier(0.22,1,0.36,1);
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Cairo','Tajawal',sans-serif; background:var(--dark-0); color:var(--light); direction:rtl; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+    a { text-decoration:none; color:inherit; }
+    ::-webkit-scrollbar { width:4px; }
+    ::-webkit-scrollbar-track { background:var(--dark-1); }
+    ::-webkit-scrollbar-thumb { background:linear-gradient(180deg,var(--gold-light),var(--gold-dark)); border-radius:2px; }
+    ::selection { background:rgba(255,215,0,0.22); color:var(--gold-light); }
+
+    /* ══ USERNAME GATE ══ */
+    #username-gate {
+      position:fixed; inset:0; z-index:9999;
+      background:radial-gradient(ellipse 120% 80% at 50% 0%, rgba(255,215,0,0.07) 0%, transparent 55%), var(--dark-0);
+      display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .gate-box {
+      background:var(--dark-2); border:1px solid rgba(255,215,0,0.18); border-radius:var(--radius-xl);
+      padding:56px 48px; max-width:480px; width:100%; text-align:center; position:relative; overflow:hidden;
+      box-shadow:0 40px 120px rgba(0,0,0,0.8), 0 0 80px rgba(255,215,0,0.04);
+      animation:gateIn 0.6s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes gateIn { from{opacity:0;transform:scale(0.92) translateY(20px);} to{opacity:1;transform:scale(1) translateY(0);} }
+    .gate-box::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.6),transparent); }
+    .gate-crown-wrap {
+      width:80px; height:80px; border-radius:22px; margin:0 auto 24px;
+      background:radial-gradient(circle, rgba(255,215,0,0.14) 0%, rgba(255,215,0,0.04) 100%);
+      border:1px solid rgba(255,215,0,0.2); display:flex; align-items:center; justify-content:center;
+      animation:crownLevitate 4.5s ease-in-out infinite;
+    }
+    @keyframes crownLevitate { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-6px) rotate(2deg);} }
+    .gate-crown-wrap svg { width:44px; height:44px; }
+    .gate-title { font-family:'Tajawal',sans-serif; font-size:1.9rem; font-weight:900; margin-bottom:8px; }
+    .gate-subtitle { font-size:0.88rem; color:var(--muted); margin-bottom:36px; line-height:1.7; }
+    .gate-label { display:block; text-align:right; font-size:0.78rem; font-weight:700; color:var(--gold-mid); margin-bottom:10px; letter-spacing:0.5px; }
+    .gate-input {
+      width:100%; padding:15px 20px; background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,215,0,0.18); border-radius:var(--radius-md);
+      color:var(--light); font-family:'Cairo',sans-serif; font-size:1rem; font-weight:600;
+      outline:none; transition:border-color 0.3s, box-shadow 0.3s; text-align:right; direction:rtl; margin-bottom:8px;
+    }
+    .gate-input:focus { border-color:rgba(255,215,0,0.5); box-shadow:0 0 0 3px rgba(255,215,0,0.08); }
+    .gate-input::placeholder { color:var(--muted-dim); font-weight:400; }
+    .gate-error { font-size:0.78rem; color:#ff8080; text-align:right; min-height:20px; margin-bottom:20px; display:block; }
+    .gate-btn {
+      width:100%; padding:16px; border:none; border-radius:var(--radius-md);
+      background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 55%,var(--gold-dark) 100%);
+      color:#000; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:900;
+      cursor:pointer; transition:transform 0.3s var(--ease-spring), box-shadow 0.3s;
+      box-shadow:0 4px 24px rgba(255,215,0,0.28); position:relative; overflow:hidden;
+    }
+    .gate-btn::after { content:''; position:absolute; top:0; left:-120%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.28),transparent); transform:skewX(-18deg); transition:left 0.55s var(--ease-smooth); }
+    .gate-btn:hover { transform:translateY(-3px); box-shadow:0 12px 40px rgba(255,215,0,0.4); }
+    .gate-btn:hover::after { left:150%; }
+    .gate-note { font-size:0.72rem; color:var(--muted-dim); margin-top:20px; line-height:1.6; }
+    .gate-saved-bar {
+      display:none; align-items:center; gap:10px; margin-bottom:20px;
+      padding:12px 16px; background:rgba(255,215,0,0.06); border:1px solid rgba(255,215,0,0.18);
+      border-radius:var(--radius-md); font-size:0.85rem; font-weight:700; color:var(--gold-light);
+    }
+    .gate-saved-bar.show { display:flex; }
+    .gate-saved-avatar { width:28px; height:28px; border-radius:7px; background:rgba(255,215,0,0.15); border:1px solid rgba(255,215,0,0.25); display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:900; color:var(--gold-mid); flex-shrink:0; }
+    .gate-change-btn { margin-top:10px; background:none; border:none; color:var(--muted-dim); font-size:0.72rem; cursor:pointer; text-decoration:underline; font-family:'Cairo',sans-serif; }
+    .gate-change-btn:hover { color:var(--muted); }
+    #main-site { display:none; }
+
+    /* ══ UTILITY ══ */
+    .container { max-width:1160px; margin:0 auto; padding:0 32px; }
+    .gold-text { background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 45%,var(--gold-dark) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .section-eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:0.7rem; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gold-mid); margin-bottom:16px; font-family:'Tajawal',sans-serif; }
+    .section-eyebrow::before,.section-eyebrow::after { content:''; height:1px; width:28px; background:linear-gradient(90deg,var(--gold),transparent); flex-shrink:0; }
+    .section-eyebrow::after { background:linear-gradient(270deg,var(--gold),transparent); }
+    .section-headline { font-size:clamp(2rem,4.5vw,3.2rem); font-weight:900; line-height:1.1; letter-spacing:-0.5px; margin-bottom:16px; font-family:'Tajawal',sans-serif; }
+    .section-body { font-size:1.02rem; color:var(--muted); line-height:1.9; max-width:560px; font-weight:400; }
+    .section-centered { text-align:center; }
+    .section-centered .section-body { margin:0 auto; }
+    .section-centered .section-eyebrow { justify-content:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:15px 32px; border-radius:var(--radius-md); font-family:'Cairo',sans-serif; font-size:0.95rem; font-weight:700; cursor:pointer; border:none; outline:none; position:relative; overflow:hidden; transition:transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-smooth); white-space:nowrap; }
+    .btn-shine::after { content:''; position:absolute; top:0; left:-120%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent); transform:skewX(-18deg); transition:left 0.55s var(--ease-smooth); }
+    .btn-shine:hover::after { left:150%; }
+    .btn-primary { background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 55%,var(--gold-dark) 100%); color:#000; box-shadow:0 4px 20px rgba(255,215,0,0.25),inset 0 1px 0 rgba(255,255,255,0.28); }
+    .btn-primary:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 12px 40px rgba(255,215,0,0.4),inset 0 1px 0 rgba(255,255,255,0.28); }
+    .btn-outline { background:rgba(255,215,0,0.05); color:var(--gold); border:1px solid rgba(255,215,0,0.22); backdrop-filter:blur(10px); }
+    .btn-outline:hover { transform:translateY(-3px) scale(1.02); background:rgba(255,215,0,0.1); border-color:rgba(255,215,0,0.45); }
+
+    /* ══ PARTICLE ══ */
+    #particle-canvas { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:0.55; }
+
+    /* ══ NAVBAR ══ */
+    nav { position:fixed; top:0; left:0; right:0; z-index:900; transition:background 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth); }
+    nav.scrolled { background:rgba(5,5,5,0.92); backdrop-filter:blur(28px); -webkit-backdrop-filter:blur(28px); box-shadow:0 1px 0 rgba(255,215,0,0.06), 0 12px 40px rgba(0,0,0,0.7); }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; height:72px; gap:16px; }
+    .nav-logo { display:flex; align-items:center; gap:10px; font-size:1.25rem; font-weight:900; letter-spacing:-0.3px; flex-shrink:0; font-family:'Tajawal',sans-serif; }
+    .nav-crown { width:34px; height:34px; display:flex; align-items:center; justify-content:center; animation:crownLevitate 4.5s ease-in-out infinite; }
+    .nav-crown svg { width:26px; height:26px; }
+    .nav-center { display:flex; align-items:center; gap:2px; list-style:none; flex:1; justify-content:center; }
+    .nav-center li a { font-size:0.85rem; font-weight:600; color:var(--muted); padding:7px 13px; border-radius:var(--radius-sm); transition:color 0.25s, background 0.25s; display:block; position:relative; }
+    .nav-center li a::after { content:''; position:absolute; bottom:3px; left:50%; right:50%; height:1.5px; background:var(--gold); border-radius:1px; transition:left 0.3s var(--ease-smooth), right 0.3s var(--ease-smooth); }
+    .nav-center li a:hover { color:var(--light); }
+    .nav-center li a:hover::after,.nav-center li a.active::after { left:13px; right:13px; }
+    .nav-center li a.active { color:var(--gold); }
+    .nav-end { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; border-radius:var(--radius-sm); background:none; border:none; }
+    .hamburger span { display:block; width:22px; height:1.5px; background:var(--gold); border-radius:2px; transition:all 0.38s var(--ease-spring); }
+    .hamburger.open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+    .mobile-overlay { position:fixed; inset:0; background:rgba(3,3,3,0.97); backdrop-filter:blur(30px); z-index:850; display:flex; flex-direction:column; justify-content:center; padding:32px; transform:translateY(-100%); opacity:0; transition:transform 0.5s var(--ease-smooth), opacity 0.5s var(--ease-smooth); pointer-events:none; }
+    .mobile-overlay.open { transform:translateY(0); opacity:1; pointer-events:all; }
+    .mobile-nav-links { list-style:none; display:flex; flex-direction:column; gap:4px; margin-bottom:32px; }
+    .mobile-nav-links a { display:block; font-size:1.5rem; font-weight:800; color:var(--muted); padding:12px 16px; border-radius:var(--radius-md); transition:color 0.2s, background 0.2s; font-family:'Tajawal',sans-serif; }
+    .mobile-nav-links a:hover { color:var(--gold); background:rgba(255,215,0,0.06); }
+    .mobile-socials { display:flex; gap:12px; flex-wrap:wrap; }
+    .mobile-social-pill { display:flex; align-items:center; gap:8px; padding:10px 20px; border-radius:50px; border:1px solid rgba(255,215,0,0.16); background:rgba(255,215,0,0.05); font-size:0.85rem; font-weight:700; color:var(--gold-mid); transition:all 0.25s; }
+    .mobile-social-pill:hover { background:rgba(255,215,0,0.12); border-color:rgba(255,215,0,0.35); }
+
+    /* ══ HERO ══ */
+    #home { min-height:100svh; display:flex; align-items:center; position:relative; overflow:hidden; padding-top:72px; }
+    .hero-atmosphere { position:absolute; inset:0; background:radial-gradient(ellipse 120% 80% at 50% -5%, rgba(255,215,0,0.07) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 90% 70%, rgba(255,195,0,0.04) 0%, transparent 50%), var(--dark-0); z-index:1; }
+    .hero-atmosphere::after { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,215,0,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,215,0,0.025) 1px,transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse 85% 85% at 50% 50%, black 0%, transparent 100%); }
+    .hero-content { position:relative; z-index:2; text-align:center; max-width:900px; margin:0 auto; padding:80px 0 60px; }
+    .hero-kicker { display:inline-flex; align-items:center; gap:12px; padding:10px 24px; background:rgba(255,215,0,0.06); border:1px solid rgba(255,215,0,0.16); border-radius:50px; font-size:0.78rem; font-weight:700; letter-spacing:1px; color:var(--gold-mid); margin-bottom:36px; backdrop-filter:blur(12px); }
+    .hero-kicker-pulse { width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 0 rgba(255,215,0,0.6); animation:sonarPulse 2.5s ease-in-out infinite; flex-shrink:0; }
+    @keyframes sonarPulse { 0%{box-shadow:0 0 0 0 rgba(255,215,0,0.6);} 70%{box-shadow:0 0 0 8px rgba(255,215,0,0);} 100%{box-shadow:0 0 0 0 rgba(255,215,0,0);} }
+    .hero-title { font-family:'Tajawal',sans-serif; font-size:clamp(3rem,9vw,6.5rem); font-weight:900; line-height:1.0; letter-spacing:-3px; margin-bottom:8px; }
+    .hero-title-sub { font-family:'Tajawal',sans-serif; font-size:clamp(1rem,2.5vw,1.5rem); font-weight:300; letter-spacing:6px; color:var(--muted); text-transform:uppercase; margin-bottom:28px; display:block; }
+    .hero-description { font-size:clamp(1rem,1.8vw,1.15rem); color:var(--muted); line-height:1.9; max-width:580px; margin:0 auto 48px; font-weight:400; }
+    .hero-cta-row { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:72px; }
+    .hero-cta-main { padding:17px 42px; font-size:1rem; border-radius:var(--radius-md); }
+    .hero-metrics { display:inline-flex; background:rgba(255,255,255,0.025); border:1px solid rgba(255,215,0,0.09); border-radius:var(--radius-lg); backdrop-filter:blur(20px); overflow:hidden; }
+    .hero-metric { padding:22px 36px; text-align:center; border-left:1px solid rgba(255,215,0,0.07); }
+    .hero-metric:last-child { border-left:none; }
+    .hero-metric-val { font-size:1.6rem; font-weight:900; line-height:1; margin-bottom:5px; font-family:'Tajawal',sans-serif; }
+    .hero-metric-lbl { font-size:0.7rem; color:var(--muted-dim); font-weight:600; letter-spacing:0.5px; }
+    .hero-scroll-cue { position:absolute; bottom:36px; left:50%; transform:translateX(-50%); z-index:3; display:flex; flex-direction:column; align-items:center; gap:5px; animation:scrollFloat 3s ease-in-out infinite; opacity:0.3; }
+    .scroll-mouse { width:20px; height:30px; border:1.5px solid rgba(255,215,0,0.5); border-radius:10px; display:flex; justify-content:center; padding-top:5px; }
+    .scroll-wheel { width:3px; height:6px; background:var(--gold); border-radius:2px; animation:wheelScroll 1.8s ease-in-out infinite; }
+    @keyframes wheelScroll { 0%,100%{transform:translateY(0);opacity:1;} 50%{transform:translateY(5px);opacity:0.3;} }
+    @keyframes scrollFloat { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(6px);} }
+
+    section { padding:120px 0; position:relative; }
+
+    /* ══ ABOUT ══ */
+    #about { background:var(--dark-1); }
+    #about::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.08),transparent); }
+    .about-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .about-list { list-style:none; display:flex; flex-direction:column; gap:10px; margin:28px 0 40px; }
+    .about-list-item { display:flex; align-items:center; gap:14px; padding:14px 18px; background:rgba(255,255,255,0.018); border:1px solid rgba(255,255,255,0.045); border-radius:var(--radius-md); font-size:0.92rem; color:var(--light-muted); line-height:1.6; transition:border-color 0.3s, background 0.3s, transform 0.3s var(--ease-spring); }
+    .about-list-item:hover { border-color:rgba(255,215,0,0.16); background:rgba(255,215,0,0.03); transform:translateX(-4px); }
+    .about-list-badge { flex-shrink:0; width:30px; height:30px; border-radius:8px; background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.22); display:flex; align-items:center; justify-content:center; font-size:0.9rem; }
+    .about-panel-wrap { position:relative; padding:32px; margin:-32px; }
+    .about-panel { background:var(--dark-3); border:1px solid rgba(255,215,0,0.1); border-radius:var(--radius-xl); overflow:hidden; position:relative; z-index:2; }
+    .about-panel::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%, rgba(255,215,0,0.04) 0%, transparent 65%); pointer-events:none; }
+    .about-panel-bar { display:flex; align-items:center; gap:12px; padding:14px 22px; background:rgba(255,215,0,0.04); border-bottom:1px solid rgba(255,215,0,0.07); }
+    .panel-dots { display:flex; gap:6px; }
+    .panel-dots span { width:9px; height:9px; border-radius:50%; }
+    .panel-dots span:nth-child(1){background:#ff5f57;} .panel-dots span:nth-child(2){background:#ffbd2e;} .panel-dots span:nth-child(3){background:#28c840;}
+    .panel-bar-title { font-size:0.75rem; color:var(--muted-dim); font-weight:600; }
+    .about-panel-body { padding:44px 32px; text-align:center; }
+    .panel-crown { display:inline-flex; align-items:center; justify-content:center; width:90px; height:90px; border-radius:24px; background:radial-gradient(circle,rgba(255,215,0,0.12) 0%,rgba(255,215,0,0.04) 100%); border:1px solid rgba(255,215,0,0.18); margin-bottom:20px; animation:crownLevitate 4.5s ease-in-out infinite; }
+    .panel-crown svg { width:48px; height:48px; }
+    .panel-name { font-size:1.5rem; font-weight:900; margin-bottom:6px; font-family:'Tajawal',sans-serif; }
+    .panel-tagline { font-size:0.85rem; color:var(--muted); margin-bottom:28px; }
+    .rank-ladder { display:flex; justify-content:center; align-items:center; }
+    .rank-step { display:flex; flex-direction:column; align-items:center; gap:6px; }
+    .rank-dot { width:10px; height:10px; border-radius:50%; border:2px solid rgba(255,215,0,0.3); background:transparent; }
+    .rank-step.active .rank-dot { background:var(--gold); border-color:var(--gold); box-shadow:0 0 10px rgba(255,215,0,0.6); }
+    .rank-connector { width:32px; height:1px; background:linear-gradient(90deg,rgba(255,215,0,0.2),rgba(255,215,0,0.4)); margin-bottom:22px; }
+    .rank-label { font-size:0.68rem; color:var(--muted-dim); font-weight:600; white-space:nowrap; }
+    .rank-step.active .rank-label { color:var(--gold-mid); }
+    .float-badge { position:absolute; z-index:3; display:flex; align-items:center; gap:10px; padding:11px 16px; background:rgba(14,14,14,0.96); backdrop-filter:blur(20px); border:1px solid rgba(255,215,0,0.16); border-radius:var(--radius-md); box-shadow:0 12px 40px rgba(0,0,0,0.5); font-size:0.76rem; font-weight:700; white-space:nowrap; }
+    .float-badge-top { top:12px; left:0; animation:floatUp 4s ease-in-out infinite; }
+    .float-badge-bottom { bottom:12px; right:0; animation:floatDown 5s ease-in-out infinite 1s; }
+    @keyframes floatUp { 0%,100%{transform:translateY(0) rotate(-1.5deg);} 50%{transform:translateY(-8px) rotate(0deg);} }
+    @keyframes floatDown { 0%,100%{transform:translateY(0) rotate(1.5deg);} 50%{transform:translateY(-10px) rotate(0deg);} }
+    .fb-icon { width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.2); font-size:0.85rem; flex-shrink:0; }
+    .fb-title { color:var(--gold-mid); font-size:0.8rem; display:block; }
+    .fb-sub { color:var(--muted-dim); font-size:0.68rem; font-weight:400; display:block; margin-top:1px; }
+
+    /* ══ FEATURES ══ */
+    #features { background:var(--dark-0); }
+    #features::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.08),transparent); }
+    .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:64px; }
+    .feat-card { background:var(--dark-2); border:1px solid rgba(255,255,255,0.04); border-radius:var(--radius-lg); padding:36px 28px 32px; position:relative; overflow:hidden; transition:transform 0.35s var(--ease-spring), border-color 0.35s, background 0.35s, box-shadow 0.35s; cursor:default; }
+    .feat-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.6),transparent); transform:scaleX(0); transform-origin:center; transition:transform 0.4s var(--ease-smooth); }
+    .feat-card:hover { transform:translateY(-8px); border-color:rgba(255,215,0,0.16); background:var(--dark-3); box-shadow:0 28px 70px rgba(0,0,0,0.45); }
+    .feat-card:hover::before { transform:scaleX(1); }
+    .feat-num { position:absolute; top:16px; left:22px; font-size:4rem; font-weight:900; color:rgba(255,215,0,0.035); line-height:1; font-family:'Tajawal',sans-serif; user-select:none; transition:color 0.35s; }
+    .feat-card:hover .feat-num { color:rgba(255,215,0,0.065); }
+    .feat-icon { width:52px; height:52px; border-radius:14px; background:rgba(255,215,0,0.07); border:1px solid rgba(255,215,0,0.13); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:20px; position:relative; z-index:1; transition:transform 0.35s var(--ease-spring), background 0.35s, box-shadow 0.35s; }
+    .feat-card:hover .feat-icon { transform:scale(1.12) rotate(-4deg); background:rgba(255,215,0,0.12); box-shadow:0 0 24px rgba(255,215,0,0.18); }
+    .feat-title { font-size:1.04rem; font-weight:800; margin-bottom:10px; color:var(--light); position:relative; z-index:1; font-family:'Tajawal',sans-serif; }
+    .feat-desc { font-size:0.875rem; color:var(--muted); line-height:1.8; position:relative; z-index:1; }
+
+    /* ══ RULES ══ */
+    #rules { background:var(--dark-1); }
+    #rules::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.08),transparent); }
+    .rules-tabs { display:flex; gap:8px; margin-bottom:40px; flex-wrap:wrap; justify-content:center; }
+    .rule-tab { padding:10px 22px; border-radius:50px; font-size:0.82rem; font-weight:700; border:1px solid rgba(255,255,255,0.07); background:rgba(255,255,255,0.03); color:var(--muted); cursor:pointer; transition:all 0.25s; font-family:'Cairo',sans-serif; }
+    .rule-tab:hover { background:rgba(255,255,255,0.06); color:var(--light-muted); }
+    .rule-tab.active { background:rgba(255,215,0,0.1); border-color:rgba(255,215,0,0.3); color:var(--gold-mid); }
+    .rules-panel { display:none; animation:rulesIn 0.4s var(--ease-smooth); }
+    .rules-panel.active { display:block; }
+    @keyframes rulesIn { from{opacity:0;transform:translateY(14px);} to{opacity:1;transform:translateY(0);} }
+    .rules-panel-header { display:flex; align-items:center; gap:18px; margin-bottom:28px; padding:24px 28px; border-radius:var(--radius-lg); border:1px solid; position:relative; overflow:hidden; }
+    .rules-panel-icon { font-size:2rem; flex-shrink:0; }
+    .rules-panel-title { font-family:'Tajawal',sans-serif; font-size:1.4rem; font-weight:900; margin-bottom:4px; }
+    .rules-panel-subtitle { font-size:0.82rem; color:var(--muted); line-height:1.6; }
+    .rph-general { background:rgba(255,215,0,0.04); border-color:rgba(255,215,0,0.14); }
+    .rph-general .rules-panel-title { color:var(--gold-mid); }
+    .rph-admin { background:rgba(120,180,255,0.04); border-color:rgba(120,180,255,0.14); }
+    .rph-admin .rules-panel-title { color:#90c8ff; }
+    .rph-police { background:rgba(100,220,120,0.04); border-color:rgba(100,220,120,0.14); }
+    .rph-police .rules-panel-title { color:#80e89a; }
+    .rph-justice { background:rgba(200,160,255,0.04); border-color:rgba(200,160,255,0.14); }
+    .rph-justice .rules-panel-title { color:#cc90ff; }
+    .rph-gang { background:rgba(255,100,100,0.04); border-color:rgba(255,100,100,0.14); }
+    .rph-gang .rules-panel-title { color:#ff9090; }
+    .rules-list { display:flex; flex-direction:column; gap:10px; }
+    .rule-item { display:flex; gap:16px; align-items:flex-start; padding:18px 22px; border-radius:var(--radius-md); background:rgba(255,255,255,0.018); border:1px solid rgba(255,255,255,0.04); transition:all 0.3s var(--ease-smooth); }
+    .rule-item:hover { background:rgba(255,255,255,0.032); transform:translateX(-4px); }
+    .rule-num { flex-shrink:0; width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; font-family:'Tajawal',sans-serif; }
+    .rule-num-general { background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.2); color:var(--gold-mid); }
+    .rule-num-admin { background:rgba(120,180,255,0.1); border:1px solid rgba(120,180,255,0.2); color:#90c8ff; }
+    .rule-num-police { background:rgba(100,220,120,0.1); border:1px solid rgba(100,220,120,0.2); color:#80e89a; }
+    .rule-num-justice { background:rgba(200,160,255,0.1); border:1px solid rgba(200,160,255,0.2); color:#cc90ff; }
+    .rule-num-gang { background:rgba(255,100,100,0.1); border:1px solid rgba(255,100,100,0.2); color:#ff9090; }
+    .rule-content { flex:1; }
+    .rule-title { font-size:0.92rem; font-weight:800; color:var(--light); margin-bottom:4px; font-family:'Tajawal',sans-serif; display:block; }
+    .rule-desc { font-size:0.8rem; color:var(--muted); line-height:1.75; display:block; }
+
+    /* ══ TEAMS ══ */
+    #teams { background:var(--dark-0); }
+    #teams::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.08),transparent); }
+    .teams-intro { margin-bottom:72px; }
+    .divisions-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:56px; }
+    .division-card { background:var(--dark-2); border:1px solid rgba(255,255,255,0.05); border-radius:var(--radius-xl); overflow:hidden; transition:transform 0.35s var(--ease-spring), box-shadow 0.35s, border-color 0.35s; }
+    .division-card:hover { transform:translateY(-6px); box-shadow:0 32px 80px rgba(0,0,0,0.5); }
+    .division-leadership { border-color:rgba(255,215,0,0.12); }
+    .division-leadership:hover { border-color:rgba(255,215,0,0.22); }
+    .division-ministry { border-color:rgba(120,180,255,0.1); }
+    .division-ministry:hover { border-color:rgba(120,180,255,0.2); }
+    .division-header { padding:28px 32px 24px; border-bottom:1px solid rgba(255,255,255,0.04); display:flex; align-items:center; gap:18px; }
+    .division-icon { width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.7rem; flex-shrink:0; }
+    .leadership-icon { background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.2); }
+    .ministry-icon { background:rgba(120,180,255,0.1); border:1px solid rgba(120,180,255,0.2); }
+    .division-header-text h3 { font-size:1.15rem; font-weight:900; margin-bottom:4px; font-family:'Tajawal',sans-serif; }
+    .division-header-text p { font-size:0.82rem; color:var(--muted); }
+    .division-members { padding:24px 32px 32px; display:flex; flex-direction:column; gap:12px; }
+    .member-row { display:flex; align-items:center; gap:16px; padding:14px 18px; border-radius:var(--radius-md); background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); transition:all 0.3s var(--ease-smooth); cursor:default; }
+    .member-row:hover { background:rgba(255,255,255,0.04); transform:translateX(-4px); }
+    .division-leadership .member-row:hover { border-color:rgba(255,215,0,0.14); }
+    .division-ministry .member-row:hover { border-color:rgba(120,180,255,0.14); }
+    .member-avatar { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+    .leadership-avatar { background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.18); }
+    .ministry-avatar { background:rgba(120,180,255,0.1); border:1px solid rgba(120,180,255,0.18); }
+    .police-avatar { background:rgba(100,220,120,0.1); border:1px solid rgba(100,220,120,0.18); }
+    .gang-avatar { background:rgba(255,100,100,0.1); border:1px solid rgba(255,100,100,0.18); }
+    .rbm-avatar { background:rgba(180,100,255,0.1); border:1px solid rgba(180,100,255,0.18); }
+    .member-info { flex:1; min-width:0; }
+    .member-title { font-size:0.9rem; font-weight:800; color:var(--light); display:block; font-family:'Tajawal',sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .member-desc { font-size:0.76rem; color:var(--muted); display:block; margin-top:2px; }
+    .member-badge { padding:4px 10px; border-radius:50px; font-size:0.68rem; font-weight:700; white-space:nowrap; flex-shrink:0; }
+    .badge-gold { background:rgba(255,215,0,0.1); color:var(--gold-mid); border:1px solid rgba(255,215,0,0.2); }
+    .badge-blue { background:rgba(120,180,255,0.1); color:#90c8ff; border:1px solid rgba(120,180,255,0.22); }
+    .badge-green { background:rgba(100,220,120,0.1); color:#80e89a; border:1px solid rgba(100,220,120,0.22); }
+    .badge-red { background:rgba(255,100,100,0.1); color:#ff9090; border:1px solid rgba(255,100,100,0.22); }
+    .badge-purple { background:rgba(180,100,255,0.1); color:#cc90ff; border:1px solid rgba(180,100,255,0.22); }
+    .subdiv-section { margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.04); }
+    .subdiv-label { font-size:0.68rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted-dim); margin-bottom:10px; display:block; padding:0 2px; }
+    .command-branches { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .branch-card { background:var(--dark-2); border:1px solid rgba(255,255,255,0.05); border-radius:var(--radius-lg); padding:28px 22px; text-align:center; transition:all 0.35s var(--ease-spring); cursor:default; position:relative; overflow:hidden; }
+    .branch-card:hover { transform:translateY(-6px); }
+    .branch-police { border-color:rgba(100,220,120,0.1); }
+    .branch-police:hover { border-color:rgba(100,220,120,0.22); box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+    .branch-gang { border-color:rgba(255,100,100,0.1); }
+    .branch-gang:hover { border-color:rgba(255,100,100,0.22); box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+    .branch-rbm { border-color:rgba(180,100,255,0.1); }
+    .branch-rbm:hover { border-color:rgba(180,100,255,0.22); box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+    .branch-icon-wrap { width:60px; height:60px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin:0 auto 18px; transition:transform 0.35s var(--ease-spring); }
+    .branch-card:hover .branch-icon-wrap { transform:scale(1.1) rotate(-5deg); }
+    .icon-police { background:rgba(100,220,120,0.1); border:1px solid rgba(100,220,120,0.2); }
+    .icon-gang { background:rgba(255,100,100,0.1); border:1px solid rgba(255,100,100,0.2); }
+    .icon-rbm { background:rgba(180,100,255,0.1); border:1px solid rgba(180,100,255,0.2); }
+    .branch-name { font-size:1rem; font-weight:900; margin-bottom:6px; font-family:'Tajawal',sans-serif; }
+    .branch-police .branch-name { color:#80e89a; }
+    .branch-gang .branch-name { color:#ff9090; }
+    .branch-rbm .branch-name { color:#cc90ff; }
+    .branch-role { font-size:0.8rem; color:var(--muted); margin-bottom:16px; line-height:1.5; }
+    .branch-tag { display:inline-block; padding:4px 12px; border-radius:50px; font-size:0.7rem; font-weight:700; }
+    .tag-police { background:rgba(100,220,120,0.1); color:#80e89a; border:1px solid rgba(100,220,120,0.22); }
+    .tag-gang { background:rgba(255,100,100,0.1); color:#ff9090; border:1px solid rgba(255,100,100,0.22); }
+    .tag-rbm { background:rgba(180,100,255,0.1); color:#cc90ff; border:1px solid rgba(180,100,255,0.22); }
+
+    /* ══ STATS ══ */
+    #stats { background:var(--dark-1); padding:100px 0; }
+    #stats::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.08),transparent); }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid rgba(255,215,0,0.09); border-radius:var(--radius-xl); overflow:hidden; background:rgba(255,215,0,0.02); }
+    .stat-cell { padding:54px 24px; text-align:center; border-left:1px solid rgba(255,215,0,0.055); position:relative; overflow:hidden; transition:background 0.3s; cursor:default; }
+    .stat-cell:last-child { border-left:none; }
+    .stat-cell::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold-mid),transparent); transform:scaleX(0); transition:transform 0.4s var(--ease-smooth); }
+    .stat-cell:hover { background:rgba(255,215,0,0.03); }
+    .stat-cell:hover::before { transform:scaleX(1); }
+    .stat-icon-top { font-size:1.35rem; display:block; margin-bottom:14px; opacity:0.55; transition:opacity 0.3s; }
+    .stat-cell:hover .stat-icon-top { opacity:1; }
+    .stat-val { font-size:clamp(2rem,3.5vw,2.8rem); font-weight:900; line-height:1; margin-bottom:10px; display:block; font-family:'Tajawal',sans-serif; }
+    .stat-lbl { font-size:0.8rem; color:var(--muted); font-weight:600; display:block; }
+
+    /* ══ REVIEWS ══ */
+    #reviews { background:var(--dark-0); }
+    #reviews::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.08),transparent); }
+    .reviews-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; margin-top:48px; margin-bottom:40px; min-height:100px; }
+    .review-card { background:var(--dark-2); border:1px solid rgba(255,255,255,0.05); border-radius:var(--radius-lg); padding:24px 22px; position:relative; overflow:hidden; transition:border-color 0.3s, transform 0.3s var(--ease-spring); animation:reviewIn 0.4s var(--ease-smooth) both; }
+    @keyframes reviewIn { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+    .review-card:hover { border-color:rgba(255,215,0,0.14); transform:translateY(-4px); }
+    .review-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.35),transparent); transform:scaleX(0); transition:transform 0.4s; }
+    .review-card:hover::before { transform:scaleX(1); }
+    .review-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+    .review-avatar { width:38px; height:38px; border-radius:10px; flex-shrink:0; background:linear-gradient(135deg,rgba(255,215,0,0.18),rgba(255,215,0,0.06)); border:1px solid rgba(255,215,0,0.22); display:flex; align-items:center; justify-content:center; font-size:1rem; font-weight:900; color:var(--gold-mid); font-family:'Tajawal',sans-serif; }
+    .review-meta { flex:1; min-width:0; }
+    .review-username { font-size:0.88rem; font-weight:800; color:var(--gold-light); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-family:'Tajawal',sans-serif; }
+    .review-date { font-size:0.7rem; color:var(--muted-dim); display:block; margin-top:2px; }
+    .review-stars { display:flex; gap:2px; }
+    .star { font-size:0.85rem; color:rgba(255,215,0,0.25); }
+    .star.filled { color:var(--gold); }
+    .review-text { font-size:0.875rem; color:var(--light-muted); line-height:1.8; }
+    .reviews-empty { grid-column:1/-1; text-align:center; padding:60px 24px; color:var(--muted-dim); font-size:0.9rem; }
+    .reviews-empty-icon { font-size:2.5rem; display:block; margin-bottom:12px; opacity:0.4; }
+    .reviews-loading { grid-column:1/-1; text-align:center; padding:40px; color:var(--muted-dim); font-size:0.85rem; }
+    .add-review-wrap { background:var(--dark-2); border:1px solid rgba(255,215,0,0.12); border-radius:var(--radius-xl); padding:36px 32px; max-width:680px; margin:0 auto; position:relative; overflow:hidden; }
+    .add-review-wrap::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.5),transparent); }
+    .add-review-title { font-family:'Tajawal',sans-serif; font-size:1.2rem; font-weight:900; margin-bottom:6px; }
+    .add-review-sub { font-size:0.82rem; color:var(--muted); margin-bottom:28px; }
+    .add-review-who { display:flex; align-items:center; gap:10px; margin-bottom:20px; padding:12px 16px; background:rgba(255,215,0,0.05); border:1px solid rgba(255,215,0,0.12); border-radius:var(--radius-md); }
+    .add-review-who-avatar { width:32px; height:32px; border-radius:8px; background:rgba(255,215,0,0.12); border:1px solid rgba(255,215,0,0.2); display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:900; color:var(--gold-mid); font-family:'Tajawal',sans-serif; flex-shrink:0; }
+    .add-review-who-name { font-size:0.85rem; font-weight:700; color:var(--gold-light); flex:1; }
+    .change-user-btn { font-size:0.72rem; color:var(--muted-dim); cursor:pointer; background:none; border:none; font-family:'Cairo',sans-serif; text-decoration:underline; }
+    .change-user-btn:hover { color:var(--muted); }
+    .star-picker { display:flex; gap:6px; margin-bottom:20px; }
+    .star-pick { font-size:1.5rem; cursor:pointer; color:rgba(255,215,0,0.25); transition:color 0.2s, transform 0.2s; user-select:none; }
+    .star-pick:hover,.star-pick.selected { color:var(--gold); }
+    .star-pick:hover { transform:scale(1.2); }
+    .review-textarea { width:100%; padding:15px 18px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,215,0,0.14); border-radius:var(--radius-md); color:var(--light); font-family:'Cairo',sans-serif; font-size:0.9rem; outline:none; resize:vertical; min-height:110px; transition:border-color 0.3s, box-shadow 0.3s; text-align:right; direction:rtl; margin-bottom:8px; line-height:1.7; }
+    .review-textarea:focus { border-color:rgba(255,215,0,0.4); box-shadow:0 0 0 3px rgba(255,215,0,0.06); }
+    .review-textarea::placeholder { color:var(--muted-dim); }
+    .review-char-count { font-size:0.72rem; color:var(--muted-dim); text-align:left; margin-bottom:18px; display:block; }
+    .review-submit { width:100%; padding:15px; border:none; border-radius:var(--radius-md); background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 55%,var(--gold-dark) 100%); color:#000; font-family:'Cairo',sans-serif; font-size:0.95rem; font-weight:900; cursor:pointer; transition:transform 0.3s var(--ease-spring), box-shadow 0.3s; box-shadow:0 4px 20px rgba(255,215,0,0.25); position:relative; overflow:hidden; }
+    .review-submit::after { content:''; position:absolute; top:0; left:-120%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.28),transparent); transform:skewX(-18deg); transition:left 0.55s var(--ease-smooth); }
+    .review-submit:hover { transform:translateY(-3px); box-shadow:0 10px 36px rgba(255,215,0,0.38); }
+    .review-submit:hover::after { left:150%; }
+    .review-submit:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+    .review-success { font-size:0.82rem; color:#80e89a; text-align:center; margin-top:12px; min-height:20px; display:block; }
+    .review-error-msg { font-size:0.82rem; color:#ff9090; text-align:center; margin-top:12px; min-height:20px; display:block; }
+
+    /* ══ CONTACT ══ */
+    #contact { background:var(--dark-1); }
+    #contact::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.08),transparent); }
+    .contact-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:64px; max-width:860px; margin-left:auto; margin-right:auto; }
+    .contact-card { background:var(--dark-2); border:1px solid rgba(255,255,255,0.05); border-radius:var(--radius-xl); padding:40px 28px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:12px; transition:all 0.35s var(--ease-spring); position:relative; overflow:hidden; cursor:default; }
+    .contact-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.5),transparent); transform:scaleX(0); transition:transform 0.4s; }
+    .contact-card:hover { transform:translateY(-8px); }
+    .contact-card:hover::before { transform:scaleX(1); }
+    .contact-discord { border-color:rgba(88,101,242,0.12); }
+    .contact-discord:hover { border-color:rgba(88,101,242,0.25); box-shadow:0 28px 70px rgba(0,0,0,0.45); }
+    .contact-youtube { border-color:rgba(255,60,60,0.1); }
+    .contact-youtube:hover { border-color:rgba(255,60,60,0.22); box-shadow:0 28px 70px rgba(0,0,0,0.45); }
+    .contact-roblox { border-color:rgba(255,215,0,0.1); }
+    .contact-roblox:hover { border-color:rgba(255,215,0,0.22); box-shadow:0 28px 70px rgba(0,0,0,0.45); }
+    .contact-icon { width:64px; height:64px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:1.85rem; transition:transform 0.35s var(--ease-spring); }
+    .contact-card:hover .contact-icon { transform:scale(1.1) rotate(-5deg); }
+    .icon-discord { background:rgba(88,101,242,0.12); border:1px solid rgba(88,101,242,0.25); }
+    .icon-yt { background:rgba(255,60,60,0.1); border:1px solid rgba(255,60,60,0.22); }
+    .icon-roblox { background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.18); }
+    .contact-platform { font-size:1.1rem; font-weight:900; font-family:'Tajawal',sans-serif; }
+    .contact-handle { font-size:0.78rem; color:var(--muted); direction:ltr; }
+    .contact-cta { display:inline-flex; align-items:center; gap:6px; padding:9px 20px; border-radius:50px; font-size:0.8rem; font-weight:700; font-family:'Cairo',sans-serif; transition:all 0.25s; margin-top:4px; border:1px solid; }
+    .contact-cta:hover { transform:translateY(-2px); }
+    .cta-discord { background:rgba(88,101,242,0.1); border-color:rgba(88,101,242,0.25); color:#9da6f8; }
+    .cta-discord:hover { background:rgba(88,101,242,0.18); }
+    .cta-yt { background:rgba(255,60,60,0.08); border-color:rgba(255,60,60,0.22); color:#ff8080; }
+    .cta-yt:hover { background:rgba(255,60,60,0.15); }
+    .cta-roblox { background:rgba(255,215,0,0.07); border-color:rgba(255,215,0,0.2); color:var(--gold-mid); }
+    .cta-roblox:hover { background:rgba(255,215,0,0.13); }
+
+    /* ══ CTA ══ */
+    #cta-section { background:var(--dark-0); padding:150px 0; }
+    #cta-section::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.08),transparent); }
+    .cta-atmosphere { position:absolute; inset:0; background:radial-gradient(ellipse 75% 90% at 50% 50%, rgba(255,215,0,0.06) 0%, transparent 65%); pointer-events:none; }
+    .cta-rings { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .cta-ring { position:absolute; border-radius:50%; border:1px solid rgba(255,215,0,0.06); top:50%; left:50%; }
+    .cta-ring-1 { width:380px; height:380px; transform:translate(-50%,-50%); animation:ringExpand 5s ease-in-out infinite; }
+    .cta-ring-2 { width:620px; height:620px; transform:translate(-50%,-50%); animation:ringExpand 5s ease-in-out infinite 1s; }
+    .cta-ring-3 { width:860px; height:860px; transform:translate(-50%,-50%); animation:ringExpand 5s ease-in-out infinite 2s; }
+    @keyframes ringExpand { 0%,100%{opacity:0.3;transform:translate(-50%,-50%) scale(1);} 50%{opacity:0.7;transform:translate(-50%,-50%) scale(1.04);} }
+    .cta-inner { position:relative; z-index:2; text-align:center; max-width:700px; margin:0 auto; }
+    .cta-title { font-family:'Tajawal',sans-serif; font-size:clamp(2.4rem,6vw,4.2rem); font-weight:900; line-height:1.08; letter-spacing:-1.5px; margin-bottom:22px; }
+    .cta-body { font-size:1.08rem; color:var(--muted); line-height:1.85; margin-bottom:52px; }
+    .cta-btn-wrap { display:inline-block; position:relative; }
+    .cta-glow { position:absolute; inset:-24px; border-radius:40px; background:radial-gradient(circle,rgba(255,215,0,0.16) 0%,transparent 70%); animation:ctaGlow 3s ease-in-out infinite; pointer-events:none; }
+    @keyframes ctaGlow { 0%,100%{opacity:0.5;transform:scale(1);} 50%{opacity:1;transform:scale(1.1);} }
+    .btn-cta-main { position:relative; z-index:1; padding:21px 58px; font-size:1.12rem; border-radius:var(--radius-lg); background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 55%,#C8960C 100%); color:#000; font-weight:900; font-family:'Cairo',sans-serif; cursor:pointer; border:none; box-shadow:0 8px 48px rgba(255,215,0,0.32),inset 0 1px 0 rgba(255,255,255,0.32); transition:transform 0.35s var(--ease-spring), box-shadow 0.35s; overflow:hidden; }
+    .btn-cta-main::before { content:''; position:absolute; top:0; left:-120%; width:65%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.28),transparent); transform:skewX(-18deg); transition:left 0.6s var(--ease-smooth); }
+    .btn-cta-main:hover { transform:translateY(-5px) scale(1.03); box-shadow:0 24px 70px rgba(255,215,0,0.48),inset 0 1px 0 rgba(255,255,255,0.32); }
+    .btn-cta-main:hover::before { left:160%; }
+    .cta-reassurance { display:flex; align-items:center; justify-content:center; gap:8px; font-size:0.78rem; color:var(--muted-dim); margin-top:28px; flex-wrap:wrap; }
+    .reassure-sep { width:3px; height:3px; border-radius:50%; background:var(--muted-dim); flex-shrink:0; }
+
+    /* ══ FOOTER ══ */
+    footer { background:var(--black); padding:80px 0 40px; position:relative; }
+    footer::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,0.14),transparent); }
+    .footer-layout { display:grid; grid-template-columns:2.2fr 1fr 1fr 1fr; gap:52px; margin-bottom:64px; }
+    .footer-brand-name { display:flex; align-items:center; gap:10px; font-size:1.3rem; font-weight:900; margin-bottom:14px; font-family:'Tajawal',sans-serif; }
+    .footer-brand-copy { font-size:0.86rem; color:var(--muted-dim); line-height:1.88; max-width:280px; margin-bottom:26px; }
+    .footer-roblox-link { display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:var(--radius-sm); background:rgba(255,215,0,0.06); border:1px solid rgba(255,215,0,0.14); font-size:0.8rem; font-weight:600; color:var(--gold-mid); transition:all 0.25s; margin-bottom:22px; }
+    .footer-roblox-link:hover { background:rgba(255,215,0,0.1); border-color:rgba(255,215,0,0.28); }
+    .footer-socials { display:flex; flex-wrap:wrap; gap:8px; }
+    .footer-soc-btn { display:flex; align-items:center; gap:7px; padding:8px 14px; border-radius:var(--radius-sm); background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); font-size:0.78rem; font-weight:600; color:var(--muted); transition:all 0.25s; white-space:nowrap; }
+    .footer-soc-btn:hover { transform:translateY(-2px); }
+    .soc-discord:hover { background:rgba(88,101,242,0.1); border-color:rgba(88,101,242,0.28); color:#9da6f8; }
+    .soc-yt:hover { background:rgba(255,60,60,0.08); border-color:rgba(255,60,60,0.25); color:#ff8080; }
+    .soc-roblox:hover { background:rgba(255,215,0,0.08); border-color:rgba(255,215,0,0.25); color:var(--gold-mid); }
+    .footer-col-title { font-size:0.7rem; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:var(--light); opacity:0.55; margin-bottom:22px; font-family:'Tajawal',sans-serif; }
+    .footer-col-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+    .footer-col-links a { font-size:0.86rem; color:var(--muted-dim); display:flex; align-items:center; gap:6px; transition:color 0.22s, padding-right 0.3s var(--ease-spring); }
+    .footer-col-links a::before { content:''; width:0; height:1px; background:var(--gold); transition:width 0.25s; flex-shrink:0; border-radius:1px; }
+    .footer-col-links a:hover { color:var(--gold-mid); padding-right:6px; }
+    .footer-col-links a:hover::before { width:10px; }
+    .footer-bottom-bar { display:flex; align-items:center; justify-content:space-between; padding-top:32px; border-top:1px solid rgba(255,255,255,0.04); gap:14px; flex-wrap:wrap; }
+    .footer-copyright { font-size:0.78rem; color:#3a3a3a; }
+    .footer-copyright span { color:var(--gold-deep); }
+    .footer-legal { display:flex; gap:20px; }
+    .footer-legal a { font-size:0.76rem; color:#333; transition:color 0.2s; }
+    .footer-legal a:hover { color:var(--muted); }
+    .footer-disclaimer { font-size:0.72rem; color:#252525; }
+
+    /* ══ SCROLL REVEAL ══ */
+    .sr { opacity:0; transition:opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth); }
+    .sr-up { transform:translateY(36px); }
+    .sr-left { transform:translateX(44px); }
+    .sr-scale { transform:scale(0.94); }
+    .sr.visible { opacity:1; transform:translate(0,0) scale(1); }
+    .d1{transition-delay:0.08s;} .d2{transition-delay:0.16s;} .d3{transition-delay:0.24s;}
+    .d4{transition-delay:0.32s;} .d5{transition-delay:0.40s;}
+
+    /* ══ RESPONSIVE ══ */
+    @media(max-width:1080px){.footer-layout{grid-template-columns:1fr 1fr;gap:40px;}.footer-layout>:first-child{grid-column:1/-1;}}
+    @media(max-width:860px){.features-grid{grid-template-columns:1fr 1fr;}.stats-grid{grid-template-columns:1fr 1fr;}.about-layout{grid-template-columns:1fr;gap:60px;}.float-badge{display:none;}.divisions-grid{grid-template-columns:1fr;}.command-branches{grid-template-columns:1fr;}.contact-cards{grid-template-columns:1fr;max-width:380px;}.reviews-grid{grid-template-columns:1fr;}}
+    @media(max-width:640px){.nav-center,.nav-end .btn{display:none;}.hamburger{display:flex;}section{padding:80px 0;}.features-grid{grid-template-columns:1fr;}.footer-layout{grid-template-columns:1fr;gap:32px;}.hero-cta-row{flex-direction:column;align-items:stretch;}.hero-cta-row .btn{justify-content:center;}.hero-metrics{flex-direction:column;}.hero-metric{border-left:none;border-top:1px solid rgba(255,215,0,0.07);}.hero-metric:first-child{border-top:none;}.stats-grid{grid-template-columns:1fr 1fr;}.footer-bottom-bar{flex-direction:column;align-items:flex-start;}.command-branches{grid-template-columns:1fr;}.add-review-wrap{padding:24px 18px;}.gate-box{padding:40px 28px;}}
+  </style>
+</head>
+<body>
+
+  <!-- ══ USERNAME GATE ══ -->
+  <div id="username-gate">
+    <div class="gate-box">
+      <div class="gate-crown-wrap">
+        <svg viewBox="0 0 32 28" fill="none">
+          <path d="M4 22L2 8L10 14L16 4L22 14L30 8L28 22H4Z" fill="url(#gcg)" stroke="rgba(255,215,0,0.3)" stroke-width="0.8"/>
+          <rect x="4" y="23" width="24" height="3" rx="1.5" fill="url(#gcg2)"/>
+          <circle cx="16" cy="4" r="2" fill="#FFE55C"/>
+          <circle cx="2" cy="8" r="1.5" fill="#FFD700"/>
+          <circle cx="30" cy="8" r="1.5" fill="#FFD700"/>
+          <defs>
+            <linearGradient id="gcg" x1="2" y1="4" x2="30" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE55C"/><stop offset="50%" stop-color="#FFD700"/><stop offset="100%" stop-color="#C8960C"/></linearGradient>
+            <linearGradient id="gcg2" x1="4" y1="23" x2="28" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#E6A800"/><stop offset="100%" stop-color="#B8860B"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="gate-title gold-text">اكاديميه الملك</h1>
+      <p class="gate-subtitle">أدخل اسم مستخدمك للدخول إلى الأكاديمية الملكية الرسمية</p>
+      <!-- Saved user bar -->
+      <div class="gate-saved-bar" id="gate-saved-bar">
+        <div class="gate-saved-avatar" id="gate-saved-avatar">؟</div>
+        <span id="gate-saved-name" style="flex:1;">—</span>
+        <span style="font-size:0.7rem;color:var(--muted-dim);">محفوظ</span>
+      </div>
+      <label class="gate-label" id="gate-label">اسم المستخدم</label>
+      <input class="gate-input" id="gate-input" type="text" placeholder="أدخل اسمك هنا..." maxlength="32" autocomplete="off" />
+      <span class="gate-error" id="gate-error"></span>
+      <button class="gate-btn" id="gate-btn" onclick="enterSite()">دخول الأكاديمية ←</button>
+      <button class="gate-change-btn" id="gate-change-btn" style="display:none;" onclick="clearSaved()">تغيير الاسم</button>
+      <p class="gate-note">اسمك يُحفظ تلقائياً — في زيارتك القادمة ستدخل مباشرةً.</p>
+    </div>
+  </div>
+
+  <!-- ══ MAIN SITE ══ -->
+  <div id="main-site">
+
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="nav-crown">
+          <svg viewBox="0 0 32 28" fill="none">
+            <path d="M4 22L2 8L10 14L16 4L22 14L30 8L28 22H4Z" fill="url(#cg)" stroke="rgba(255,215,0,0.4)" stroke-width="0.8"/>
+            <rect x="4" y="23" width="24" height="3" rx="1.5" fill="url(#cg2)"/>
+            <circle cx="16" cy="4" r="2" fill="#FFE55C"/>
+            <circle cx="2" cy="8" r="1.5" fill="#FFD700"/>
+            <circle cx="30" cy="8" r="1.5" fill="#FFD700"/>
+            <defs>
+              <linearGradient id="cg" x1="2" y1="4" x2="30" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE55C"/><stop offset="50%" stop-color="#FFD700"/><stop offset="100%" stop-color="#C8960C"/></linearGradient>
+              <linearGradient id="cg2" x1="4" y1="23" x2="28" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#E6A800"/><stop offset="100%" stop-color="#B8860B"/></linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="gold-text">اكاديميه الملك</span>
+      </a>
+      <ul class="nav-center">
+        <li><a href="#home" class="active">الرئيسية</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#features">المميزات</a></li>
+        <li><a href="#rules">القوانين</a></li>
+        <li><a href="#teams">الفِرَق</a></li>
+        <li><a href="#stats">الإحصائيات</a></li>
+        <li><a href="#reviews">الآراء</a></li>
+        <li><a href="#contact">التواصل</a></li>
+      </ul>
+      <div class="nav-end">
+        <a href="https://www.roblox.com/games/101042568048095/unnamed" target="_blank" rel="noopener" class="btn btn-primary btn-shine" style="padding:10px 22px;font-size:0.85rem;border-radius:9px;">▶ العب الآن</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu(this)"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay">
+    <ul class="mobile-nav-links">
+      <li><a href="#home" onclick="closeMenu()">الرئيسية</a></li>
+      <li><a href="#about" onclick="closeMenu()">من نحن</a></li>
+      <li><a href="#features" onclick="closeMenu()">المميزات</a></li>
+      <li><a href="#rules" onclick="closeMenu()">القوانين</a></li>
+      <li><a href="#teams" onclick="closeMenu()">الفِرَق</a></li>
+      <li><a href="#stats" onclick="closeMenu()">الإحصائيات</a></li>
+      <li><a href="#reviews" onclick="closeMenu()">الآراء</a></li>
+      <li><a href="#contact" onclick="closeMenu()">التواصل</a></li>
+    </ul>
+    <div class="mobile-socials">
+      <a href="https://discord.gg/rDhfFy8Pma" target="_blank" rel="noopener" onclick="closeMenu()" class="mobile-social-pill">💬 Discord</a>
+      <a href="https://m.youtube.com/@AbasMEOW" target="_blank" rel="noopener" onclick="closeMenu()" class="mobile-social-pill">▶ YouTube</a>
+      <a href="https://www.roblox.com/games/101042568048095/unnamed" target="_blank" rel="noopener" onclick="closeMenu()" class="mobile-social-pill">🎮 Roblox</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-atmosphere"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-kicker sr sr-up"><span class="hero-kicker-pulse"></span>الأكاديمية الملكية الرسمية على Roblox</div>
+        <h1 class="hero-title sr sr-up d1"><span class="gold-text">اكاديميه الملك</span></h1>
+        <span class="hero-title-sub sr sr-up d2">Royal Academy • Since 2024</span>
+        <p class="hero-description sr sr-up d3">بيئة ملكية نخبوية داخل Roblox — مبنية على الانضباط والتطور والتحدي الحقيقي. هنا لا يُمنح اللقب، بل يُكسب بالجدارة والإثبات.</p>
+        <div class="hero-cta-row sr sr-up d4">
+          <a href="https://www.roblox.com/games/101042568048095/unnamed" target="_blank" rel="noopener" class="btn btn-primary btn-shine hero-cta-main">▶ &nbsp;العب على Roblox</a>
+          <a href="#teams" class="btn btn-outline hero-cta-main">استعرض الفِرَق</a>
+        </div>
+        <div class="hero-metrics sr sr-up d5">
+          <div class="hero-metric"><div class="hero-metric-val gold-text">+5K</div><div class="hero-metric-lbl">لاعب نشط</div></div>
+          <div class="hero-metric"><div class="hero-metric-val gold-text">+1.2K</div><div class="hero-metric-lbl">عضو مسجل</div></div>
+          <div class="hero-metric"><div class="hero-metric-val gold-text">+300</div><div class="hero-metric-lbl">فعالية</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-cue"><div class="scroll-mouse"><div class="scroll-wheel"></div></div></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-layout">
+        <div>
+          <div class="sr sr-up">
+            <span class="section-eyebrow">من نحن</span>
+            <h2 class="section-headline">أكاديمية تُصنع فيها<br/><span class="gold-text">القادة الحقيقيون</span></h2>
+          </div>
+          <p class="section-body sr sr-up d1">اكاديميه الملك ليست مجرد لعبة — إنها منظومة ملكية متكاملة تجمع بين هيكل مؤسسي راسخ، رتب هرمية واضحة، وإدارة نخبوية تضمن تجربة استثنائية لا مثيل لها داخل عالم Roblox.</p>
+          <ul class="about-list sr sr-up d2">
+            <li class="about-list-item"><span class="about-list-badge">🏛️</span> هيكل مؤسسي محكم — إدارة وأقسام ومسارات تطور واضحة</li>
+            <li class="about-list-item"><span class="about-list-badge">⚔️</span> نظام رتب هرمي من المبتدئ وصولاً إلى لقب الملك</li>
+            <li class="about-list-item"><span class="about-list-badge">📋</span> فعاليات أسبوعية منظمة بإشراف مباشر من القيادة</li>
+            <li class="about-list-item"><span class="about-list-badge">🔐</span> بيئة منضبطة وآمنة مع قواعد صارمة وفريق إشراف متكامل</li>
+          </ul>
+          <div class="sr sr-up d3"><a href="https://www.roblox.com/games/101042568048095/unnamed" target="_blank" rel="noopener" class="btn btn-primary btn-shine">انضم إلى الأكاديمية ←</a></div>
+        </div>
+        <div class="about-panel-wrap sr sr-left">
+          <div class="float-badge float-badge-top"><div class="fb-icon">👑</div><div><span class="fb-title">ملك الأكاديمية</span><span class="fb-sub">أعلى رتبة</span></div></div>
+          <div class="about-panel">
+            <div class="about-panel-bar"><div class="panel-dots"><span></span><span></span><span></span></div><span class="panel-bar-title">اكاديميه الملك — Roblox</span></div>
+            <div class="about-panel-body">
+              <div class="panel-crown">
+                <svg viewBox="0 0 32 28" fill="none"><path d="M4 22L2 8L10 14L16 4L22 14L30 8L28 22H4Z" fill="url(#cg3)" stroke="rgba(255,215,0,0.3)" stroke-width="0.8"/><rect x="4" y="23" width="24" height="3" rx="1.5" fill="url(#cg4)"/><circle cx="16" cy="4" r="2" fill="#FFE55C"/><circle cx="2" cy="8" r="1.5" fill="#FFD700"/><circle cx="30" cy="8" r="1.5" fill="#FFD700"/><defs><linearGradient id="cg3" x1="2" y1="4" x2="30" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE55C"/><stop offset="50%" stop-color="#FFD700"/><stop offset="100%" stop-color="#C8960C"/></linearGradient><linearGradient id="cg4" x1="4" y1="23" x2="28" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#E6A800"/><stop offset="100%" stop-color="#B8860B"/></linearGradient></defs></svg>
+              </div>
+              <div class="panel-name gold-text">اكاديميه الملك</div>
+              <div class="panel-tagline">الأكاديمية الملكية الرسمية</div>
+              <div class="rank-ladder">
+                <div class="rank-step"><div class="rank-dot"></div><div class="rank-label">مبتدئ</div></div>
+                <div class="rank-connector"></div>
+                <div class="rank-step"><div class="rank-dot"></div><div class="rank-label">متدرب</div></div>
+                <div class="rank-connector"></div>
+                <div class="rank-step"><div class="rank-dot"></div><div class="rank-label">حارس</div></div>
+                <div class="rank-connector"></div>
+                <div class="rank-step"><div class="rank-dot"></div><div class="rank-label">قائد</div></div>
+                <div class="rank-connector"></div>
+                <div class="rank-step active"><div class="rank-dot"></div><div class="rank-label">ملك</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="float-badge float-badge-bottom"><div class="fb-icon">🛡️</div><div><span class="fb-title">+5,000 لاعب</span><span class="fb-sub">نشطون الآن</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="section-centered sr sr-up">
+        <span class="section-eyebrow">المميزات</span>
+        <h2 class="section-headline">لماذا <span class="gold-text">اكاديميه الملك؟</span></h2>
+        <p class="section-body">كل تفصيلة في الأكاديمية مُصمَّمة بعناية لتقديم تجربة لا تُنسى ولا تُضاهى.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card sr sr-up d1"><span class="feat-num">01</span><div class="feat-icon">🏛️</div><h3 class="feat-title">هيكل مؤسسي راسخ</h3><p class="feat-desc">أكاديمية مبنية على أسس حقيقية — إدارة هرمية، أقسام متخصصة، ومنهج تطور مدروس بدقة متناهية.</p></div>
+        <div class="feat-card sr sr-up d2"><span class="feat-num">02</span><div class="feat-icon">⚔️</div><h3 class="feat-title">نظام الرتب الملكي</h3><p class="feat-desc">تصعد من أدنى رتبة إلى قمة الهرم عبر اختبارات رسمية وأداء حقيقي يقيسه المشرفون بدقة.</p></div>
+        <div class="feat-card sr sr-up d3"><span class="feat-num">03</span><div class="feat-icon">📋</div><h3 class="feat-title">فعاليات أسبوعية</h3><p class="feat-desc">تدريبات ومباريات وحفلات تخرج رسمية بإشراف مباشر من القيادة الملكية طوال الأسبوع.</p></div>
+        <div class="feat-card sr sr-up d1"><span class="feat-num">04</span><div class="feat-icon">🔐</div><h3 class="feat-title">بيئة آمنة ومنضبطة</h3><p class="feat-desc">قواعد محكمة وفريق إشراف دائم يضمن بيئة لعب احترافية ونظيفة لكل لاعب دون استثناء.</p></div>
+        <div class="feat-card sr sr-up d2"><span class="feat-num">05</span><div class="feat-icon">🏆</div><h3 class="feat-title">مكافآت وألقاب الشرف</h3><p class="feat-desc">المتميزون ينالون ألقاباً حصرية ومكافآت داخل الأكاديمية تُخلِّد مكانتهم للأبد.</p></div>
+        <div class="feat-card sr sr-up d3"><span class="feat-num">06</span><div class="feat-icon">🌍</div><h3 class="feat-title">مجتمع عربي نخبوي</h3><p class="feat-desc">من أرقى الأكاديميات العربية الاحترافية على Roblox — مجتمع أصيل يحترم ويُلهم ويُبني.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules">
+    <div class="container">
+      <div class="section-centered sr sr-up" style="margin-bottom:52px;">
+        <span class="section-eyebrow">اللوائح والأنظمة</span>
+        <h2 class="section-headline">قوانين <span class="gold-text">الأكاديمية</span></h2>
+        <p class="section-body">الانضباط أساس كل أكاديمية ملكية — هذه القوانين تضمن بيئة عادلة واحترافية للجميع.</p>
+      </div>
+      <div class="rules-tabs sr sr-up d1">
+        <button class="rule-tab active" onclick="switchTab('general',this)">📜 القوانين العامة</button>
+        <button class="rule-tab" onclick="switchTab('admin',this)">⚖️ قوانين الإدارة</button>
+        <button class="rule-tab" onclick="switchTab('police',this)">🚔 قوانين الشرطة</button>
+        <button class="rule-tab" onclick="switchTab('justice',this)">🏛️ قوانين العدل</button>
+        <button class="rule-tab" onclick="switchTab('gang',this)">🔱 قوانين العصابة</button>
+      </div>
+      <div class="rules-panel active" id="panel-general">
+        <div class="rules-panel-header rph-general"><span class="rules-panel-icon">📜</span><div><div class="rules-panel-title">القوانين العامة</div><div class="rules-panel-subtitle">هذي القوانين تشمل كل لاعب مهما كانت رتبته أو فريقه.</div></div></div>
+        <div class="rules-list">
+          <div class="rule-item"><span class="rule-num rule-num-general">1</span><div class="rule-content"><span class="rule-title">الاحترام إلزامي</span><span class="rule-desc">أي سب، إهانات، استفزاز متعمد، أو عنصرية = مخالفة مباشرة.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">2</span><div class="rule-content"><span class="rule-title">ممنوع الهاك أو البرامج الخارجية</span><span class="rule-desc">أي استخدام أدوات غش أو سكربتات غير رسمية يعرضك لباند دائم بدون تحذير.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">3</span><div class="rule-content"><span class="rule-title">استغلال الثغرات ممنوع</span><span class="rule-desc">سواء كانت في القتال، الحركة، الفلوس، المهام، أو الأنظمة. اكتشافك لثغرة لازم يتم الإبلاغ عنها، مو استغلالها.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">4</span><div class="rule-content"><span class="rule-title">ممنوع التخريب المتعمد</span><span class="rule-desc">تعمد تعطيل اللاعبين، إفساد الأحداث، أو مضايقة شخص معين بشكل مستمر يعتبر مخالفة.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">5</span><div class="rule-content"><span class="rule-title">لا سبام</span><span class="rule-desc">تكرار الرسائل، الأوامر، أو الإزعاج في الشات ممنوع.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">6</span><div class="rule-content"><span class="rule-title">لا إعلانات</span><span class="rule-desc">ممنوع نشر روابط، سيرفرات، قنوات، أو أي ترويج خارجي.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">7</span><div class="rule-content"><span class="rule-title">اللعب بروح رياضية</span><span class="rule-desc">الخسارة جزء من اللعبة، ممنوع إثارة المشاكل بسبب خسارة.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">8</span><div class="rule-content"><span class="rule-title">احترام نظام المناطق</span><span class="rule-desc">إذا فيه مناطق نفوذ أو ساحات قتال، يمنع استغلال الحواف أو أماكن غير مخصصة تعطي أفضلية غير عادلة.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">9</span><div class="rule-content"><span class="rule-title">ممنوع استهداف لاعب بشكل شخصي</span><span class="rule-desc">الانتقام الشخصي خارج إطار النظام أو ملاحقة لاعب طوال الوقت لإزعاجه يعتبر مخالفة.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">10</span><div class="rule-content"><span class="rule-title">عدم التحايل على الأنظمة</span><span class="rule-desc">أي محاولة لاستغلال طريقة عمل السكربتات أو لفّ النظام لمصلحتك تعتبر مخالفة حتى لو ما كانت مذكورة حرفيًا.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">11</span><div class="rule-content"><span class="rule-title">الحساب مسؤوليتك</span><span class="rule-desc">أي شيء يصدر من حسابك أنت تتحمله بالكامل، حتى لو أعطيته لشخص آخر.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">12</span><div class="rule-content"><span class="rule-title">احترام أوقات الأحداث</span><span class="rule-desc">عند وجود حدث رسمي، يمنع التدخل أو التخريب أو إفساده.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">13</span><div class="rule-content"><span class="rule-title">الالتزام بدورك</span><span class="rule-desc">إذا اخترت عصابة أو شرطة أو عدل، لازم تلتزم بدورك بدون خلط أدوار غير منطقي.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-general">14</span><div class="rule-content"><span class="rule-title">قرارات الإدارة</span><span class="rule-desc">لك الحق تسأل باحترام، لكن القرار النهائي للإدارة حفاظًا على النظام.</span></div></div>
+        </div>
+      </div>
+      <div class="rules-panel" id="panel-admin">
+        <div class="rules-panel-header rph-admin"><span class="rules-panel-icon">⚖️</span><div><div class="rules-panel-title">قوانين الإدارة</div><div class="rules-panel-subtitle">الإداري مو لاعب عادي، هو مسؤول عن النظام بالكامل.</div></div></div>
+        <div class="rules-list">
+          <div class="rule-item"><span class="rule-num rule-num-admin">1</span><div class="rule-content"><span class="rule-title">العدل التام</span><span class="rule-desc">أي قرار لازم يكون مبني على سبب واضح، مو عاطفة أو معرفة شخصية.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-admin">2</span><div class="rule-content"><span class="rule-title">التدرج في العقوبات</span><span class="rule-desc">ابدأ بتحذير، ثم كتم، ثم طرد، ثم باند. الاستثناء فقط في حالات الهاك أو التخريب الكبير.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-admin">3</span><div class="rule-content"><span class="rule-title">ممنوع إساءة استخدام الصلاحيات</span><span class="rule-desc">استخدام أوامر الإدارة للمزاح أو التجربة أو ضد لاعب بدون سبب يعرضك للمحاسبة.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-admin">4</span><div class="rule-content"><span class="rule-title">ممنوع التحيز</span><span class="rule-desc">لا تفضل صديقك ولا تعاقب شخص بسبب خلاف شخصي.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-admin">5</span><div class="rule-content"><span class="rule-title">عدم التدخل في القيم بلا سبب</span><span class="rule-desc">ممنوع تعديل فلوس، رتب، نقاط أو أنظمة بدون صلاحية واضحة.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-admin">6</span><div class="rule-content"><span class="rule-title">القدوة في السلوك</span><span class="rule-desc">الإداري لازم يكون هادئ ومحترف حتى في أصعب الحالات.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-admin">7</span><div class="rule-content"><span class="rule-title">الحفاظ على سرية الصلاحيات</span><span class="rule-desc">ممنوع كشف أو استعراض الأوامر الإدارية بطريقة تسبب فوضى.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-admin">8</span><div class="rule-content"><span class="rule-title">توثيق العقوبات الكبيرة</span><span class="rule-desc">أي باند دائم أو قرار قوي لازم يكون مبرر وواضح.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-admin">9</span><div class="rule-content"><span class="rule-title">عدم استغلال المنصب في القتال</span><span class="rule-desc">ممنوع استخدام أوامر إدارية للفوز في مواجهة أو الهروب من خسارة.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-admin">10</span><div class="rule-content"><span class="rule-title">الالتزام بالتسلسل الإداري</span><span class="rule-desc">القرارات الكبيرة ترجع للرتب الأعلى، ولا يتم تجاوز النظام الإداري.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-admin">11</span><div class="rule-content"><span class="rule-title">حماية بيئة اللعب</span><span class="rule-desc">إذا لاحظت مشكلة أو خلل أو توتر بين اللاعبين، تدخلك يكون لتهدئة الوضع وليس لتصعيده.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-admin">12</span><div class="rule-content"><span class="rule-title">سحب الرتبة</span><span class="rule-desc">أي إساءة استخدام أو تكرار مخالفات يعرض الإداري لسحب الرتبة مباشرة.</span></div></div>
+        </div>
+      </div>
+      <div class="rules-panel" id="panel-police">
+        <div class="rules-panel-header rph-police"><span class="rules-panel-icon">🚔</span><div><div class="rules-panel-title">قوانين الشرطة</div><div class="rules-panel-subtitle">حماة النظام والأمن داخل الأكاديمية الملكية.</div></div></div>
+        <div class="rules-list">
+          <div class="rule-item"><span class="rule-num rule-num-police">1</span><div class="rule-content"><span class="rule-title">استخدام الصلاحيات بعدل</span><span class="rule-desc">ممنوع استغلال الصلاحيات ضد لاعب بدون سبب واضح.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-police">2</span><div class="rule-content"><span class="rule-title">لا اعتقالات عشوائية</span><span class="rule-desc">لازم يكون فيه سبب واضح قبل أي إجراء.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-police">3</span><div class="rule-content"><span class="rule-title">ممنوع التعاون مع العصابات</span><span class="rule-desc">أي مساعدة أو تسريب معلومات يعرضك لعقوبة قوية.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-police">4</span><div class="rule-content"><span class="rule-title">الالتزام بالتسلسل الإداري</span><span class="rule-desc">القرارات الكبيرة ترجع للرتب الأعلى.</span></div></div>
+        </div>
+      </div>
+      <div class="rules-panel" id="panel-justice">
+        <div class="rules-panel-header rph-justice"><span class="rules-panel-icon">🏛️</span><div><div class="rules-panel-title">قوانين العدل</div><div class="rules-panel-subtitle">الميزان الذي يحكم بين الجميع بالحق والإنصاف.</div></div></div>
+        <div class="rules-list">
+          <div class="rule-item"><span class="rule-num rule-num-justice">1</span><div class="rule-content"><span class="rule-title">الحياد التام</span><span class="rule-desc">لازم تكون محايد بين الشرطة والعصابات.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-justice">2</span><div class="rule-content"><span class="rule-title">القرارات مبنية على أدلة</span><span class="rule-desc">أي حكم لازم يكون مبني على سبب واضح.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-justice">3</span><div class="rule-content"><span class="rule-title">ممنوع استغلال المنصب</span><span class="rule-desc">الرتبة للعدل بين الناس، مو للمصلحة الشخصية.</span></div></div>
+        </div>
+      </div>
+      <div class="rules-panel" id="panel-gang">
+        <div class="rules-panel-header rph-gang"><span class="rules-panel-icon">🔱</span><div><div class="rules-panel-title">قوانين العصابة</div><div class="rules-panel-subtitle">الفصيل الميداني الخاص — قوة منضبطة ضمن حدود النظام.</div></div></div>
+        <div class="rules-list">
+          <div class="rule-item"><span class="rule-num rule-num-gang">1</span><div class="rule-content"><span class="rule-title">يمنع قتل عشوائي بدون سبب</span><span class="rule-desc">إذا فيه RP، لازم يكون فيه مبرر واضح للقتال.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-gang">2</span><div class="rule-content"><span class="rule-title">ممنوع التحالف السري مع الشرطة</span><span class="rule-desc">أي اتفاق غير نظامي بين عصابة وشرطة يعتبر مخالفة.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-gang">3</span><div class="rule-content"><span class="rule-title">احترام مناطق النفوذ</span><span class="rule-desc">إذا فيه مناطق سيطرة، يمنع استغلال ثغرات للدخول أو الفوز بطريقة غير عادلة.</span></div></div>
+          <div class="rule-item"><span class="rule-num rule-num-gang">4</span><div class="rule-content"><span class="rule-title">ممنوع استهداف لاعب جديد باستمرار</span><span class="rule-desc">لا تخلي هدفك لاعب ضعيف بس عشان تكرر قتله.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAMS -->
+  <section id="teams">
+    <div class="container">
+      <div class="teams-intro section-centered sr sr-up">
+        <span class="section-eyebrow">الفِرَق والأقسام</span>
+        <h2 class="section-headline">هيكل <span class="gold-text">القيادة الملكية</span></h2>
+        <p class="section-body">تنقسم اكاديميه الملك إلى ذراعَين رئيسيتَين: القيادة التنفيذية والوزارة الإدارية — كلٌّ بمهامه وصلاحياته المحددة بدقة.</p>
+      </div>
+      <div class="divisions-grid">
+        <div class="division-card division-leadership sr sr-up d1">
+          <div class="division-header"><div class="division-icon leadership-icon">⚔️</div><div class="division-header-text"><h3 class="gold-text">القائدون</h3><p>الذراع التنفيذية للأكاديمية</p></div></div>
+          <div class="division-members">
+            <div class="member-row"><div class="member-avatar leadership-avatar">👑</div><div class="member-info"><span class="member-title">قائد الأكاديمية</span><span class="member-desc">المرجع الأعلى والسلطة التنفيذية الكاملة</span></div><span class="member-badge badge-gold">القائد الأعلى</span></div>
+            <div class="member-row"><div class="member-avatar leadership-avatar">🛡️</div><div class="member-info"><span class="member-title">نائب القائد</span><span class="member-desc">يُسانده في القرارات ويتولى مهامه عند الغياب</span></div><span class="member-badge badge-gold">نائب أول</span></div>
+            <div class="subdiv-section">
+              <span class="subdiv-label">أفرع القيادة الميدانية</span>
+              <div class="member-row"><div class="member-avatar police-avatar">🚔</div><div class="member-info"><span class="member-title">قائد الشرطة</span><span class="member-desc">يُدير قوات الأمن والنظام داخل الأكاديمية</span></div><span class="member-badge badge-green">أمن وحماية</span></div>
+              <div class="member-row"><div class="member-avatar gang-avatar">🔱</div><div class="member-info"><span class="member-title">قائد العصابة</span><span class="member-desc">يُشرف على الفصيل الميداني الخاص</span></div><span class="member-badge badge-red">فصيل خاص</span></div>
+              <div class="member-row"><div class="member-avatar rbm-avatar">🎯</div><div class="member-info"><span class="member-title">قائد RBM</span><span class="member-desc">يقود الكتيبة العسكرية الرئيسية للأكاديمية</span></div><span class="member-badge badge-purple">كتيبة RBM</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="division-card division-ministry sr sr-up d2">
+          <div class="division-header"><div class="division-icon ministry-icon">⚖️</div><div class="division-header-text"><h3 style="font-size:1.15rem;font-weight:900;margin-bottom:4px;font-family:'Tajawal',sans-serif;color:#90c8ff;">الوزارة</h3><p>الذراع الإدارية والخدمية للأكاديمية</p></div></div>
+          <div class="division-members">
+            <div class="member-row"><div class="member-avatar ministry-avatar">👨‍⚖️</div><div class="member-info"><span class="member-title">وزير العدل</span><span class="member-desc">يُطبِّق اللوائح ويحكم في النزاعات والمخالفات</span></div><span class="member-badge badge-blue">العدالة</span></div>
+            <div class="member-row"><div class="member-avatar ministry-avatar">🏥</div><div class="member-info"><span class="member-title">وزير الصحة</span><span class="member-desc">يُشرف على رفاهية الأعضاء والدعم الميداني</span></div><span class="member-badge badge-blue">الرعاية</span></div>
+            <div class="member-row"><div class="member-avatar ministry-avatar">📜</div><div class="member-info"><span class="member-title">رئيس الوزراء</span><span class="member-desc">يُنسِّق بين الوزارات وينقل القرارات للقيادة</span></div><span class="member-badge badge-blue">التنسيق</span></div>
+            <div class="member-row"><div class="member-avatar ministry-avatar">📢</div><div class="member-info"><span class="member-title">وزير الإعلام</span><span class="member-desc">يُدير التواصل الرسمي والإعلانات الملكية</span></div><span class="member-badge badge-blue">الإعلام</span></div>
+            <div class="member-row"><div class="member-avatar ministry-avatar">🎓</div><div class="member-info"><span class="member-title">وزير التعليم</span><span class="member-desc">يُشرف على تدريب الأعضاء الجدد ومساراتهم</span></div><span class="member-badge badge-blue">التطوير</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sr sr-up d3">
+        <div style="text-align:center;margin-bottom:32px;"><span class="section-eyebrow" style="justify-content:center;">أفرع القيادة الميدانية</span><h3 class="section-headline" style="font-size:clamp(1.5rem,3vw,2.2rem);">القوات <span class="gold-text">الثلاث</span></h3></div>
+        <div class="command-branches">
+          <div class="branch-card branch-police"><div class="branch-icon-wrap icon-police">🚔</div><div class="branch-name">قيادة الشرطة</div><p class="branch-role">حماية النظام والأمن داخل حدود الأكاديمية الملكية وتطبيق القوانين الرسمية.</p><span class="branch-tag tag-police">أمن • حماية • نظام</span></div>
+          <div class="branch-card branch-gang"><div class="branch-icon-wrap icon-gang">🔱</div><div class="branch-name">قيادة العصابة</div><p class="branch-role">الفصيل الميداني الخاص المكلَّف بالمهمات الحساسة والعمليات السرية.</p><span class="branch-tag tag-gang">ميداني • عمليات • خاص</span></div>
+          <div class="branch-card branch-rbm"><div class="branch-icon-wrap icon-rbm">🎯</div><div class="branch-name">قيادة RBM</div><p class="branch-role">الكتيبة العسكرية الرئيسية — النخبة المدرَّبة على أعلى مستويات الأداء القتالي.</p><span class="branch-tag tag-rbm">نخبة • عسكري • RBM</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="container">
+      <div class="section-centered sr sr-up" style="margin-bottom:64px;">
+        <span class="section-eyebrow">الإحصائيات</span>
+        <h2 class="section-headline">أرقام <span class="gold-text">تتحدث عن نفسها</span></h2>
+      </div>
+      <div class="stats-grid sr sr-scale d1">
+        <div class="stat-cell"><span class="stat-icon-top">🎮</span><span class="stat-val gold-text" data-target="5000" data-suffix="+">5000+</span><span class="stat-lbl">لاعب نشط</span></div>
+        <div class="stat-cell"><span class="stat-icon-top">👥</span><span class="stat-val gold-text" data-target="1200" data-suffix="+">1200+</span><span class="stat-lbl">عضو مسجل</span></div>
+        <div class="stat-cell"><span class="stat-icon-top">🎯</span><span class="stat-val gold-text" data-target="300" data-suffix="+">300+</span><span class="stat-lbl">فعالية منظمة</span></div>
+        <div class="stat-cell"><span class="stat-icon-top">⏰</span><span class="stat-val gold-text" data-target="24" data-suffix="/7">24/7</span><span class="stat-lbl">إشراف مستمر</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-centered sr sr-up" style="margin-bottom:16px;">
+        <span class="section-eyebrow">مجتمع الأكاديمية</span>
+        <h2 class="section-headline">آراء <span class="gold-text">اللاعبين</span></h2>
+        <p class="section-body">ما يقوله أعضاء الأكاديمية الملكية بصدق وشفافية.</p>
+      </div>
+      <div class="reviews-grid" id="reviews-grid">
+        <div class="reviews-loading">⏳ جاري تحميل الآراء...</div>
+      </div>
+      <div class="add-review-wrap sr sr-up d2">
+        <h3 class="add-review-title">✍️ أضف رأيك</h3>
+        <p class="add-review-sub">شاركنا تجربتك في الأكاديمية — رأيك يهمنا ويساعد الأعضاء الجدد.</p>
+        <div class="add-review-who">
+          <div class="add-review-who-avatar" id="form-avatar-letter">؟</div>
+          <span class="add-review-who-name" id="form-username-display">—</span>
+          <button class="change-user-btn" onclick="changeUser()">تغيير الاسم</button>
+        </div>
+        <div class="star-picker" id="star-picker">
+          <span class="star-pick" data-val="1">★</span>
+          <span class="star-pick" data-val="2">★</span>
+          <span class="star-pick" data-val="3">★</span>
+          <span class="star-pick" data-val="4">★</span>
+          <span class="star-pick" data-val="5">★</span>
+        </div>
+        <textarea class="review-textarea" id="review-textarea" placeholder="اكتب رأيك هنا... (الحد الأدنى 10 أحرف)" maxlength="400"></textarea>
+        <span class="review-char-count" id="char-count">0 / 400</span>
+        <button class="review-submit" id="review-submit-btn" onclick="submitReview()">نشر الرأي ←</button>
+        <span class="review-success" id="review-success"></span>
+        <span class="review-error-msg" id="review-error-msg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-centered sr sr-up">
+        <span class="section-eyebrow">التواصل</span>
+        <h2 class="section-headline">تواصل <span class="gold-text">معنا</span></h2>
+        <p class="section-body">انضم إلى مجتمعنا عبر منصاتنا الرسمية وكن جزءاً من الأسرة الملكية.</p>
+      </div>
+      <div class="contact-cards">
+        <div class="contact-card contact-discord sr sr-up d1"><div class="contact-icon icon-discord">💬</div><div class="contact-platform">Discord</div><div class="contact-handle">discord.gg/rDhfFy8Pma</div><a href="https://discord.gg/rDhfFy8Pma" target="_blank" rel="noopener" class="contact-cta cta-discord">انضم للسيرفر ←</a></div>
+        <div class="contact-card contact-youtube sr sr-up d2"><div class="contact-icon icon-yt">▶</div><div class="contact-platform">YouTube</div><div class="contact-handle">@AbasMEOW</div><a href="https://m.youtube.com/@AbasMEOW" target="_blank" rel="noopener" class="contact-cta cta-yt">شاهد القناة ←</a></div>
+        <div class="contact-card contact-roblox sr sr-up d3"><div class="contact-icon icon-roblox">🎮</div><div class="contact-platform">Roblox</div><div class="contact-handle">اكاديميه الملك</div><a href="https://www.roblox.com/games/101042568048095/unnamed" target="_blank" rel="noopener" class="contact-cta cta-roblox">العب الآن ←</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta-section">
+    <div class="cta-atmosphere"></div>
+    <div class="cta-rings"><div class="cta-ring cta-ring-1"></div><div class="cta-ring cta-ring-2"></div><div class="cta-ring cta-ring-3"></div></div>
+    <div class="container">
+      <div class="cta-inner">
+        <div class="sr sr-up">
+          <span class="section-eyebrow" style="justify-content:center;">ابدأ الآن</span>
+          <h2 class="cta-title">ابدأ رحلتك نحو<br/><span class="gold-text">العرش الملكي</span></h2>
+          <p class="cta-body">آلاف اللاعبين اختاروا اكاديميه الملك — حان دورك. انضم الآن وأثبت أنك تستحق مكانك في الأكاديمية.</p>
+        </div>
+        <div class="sr sr-up d2">
+          <div class="cta-btn-wrap">
+            <div class="cta-glow"></div>
+            <a href="https://www.roblox.com/games/101042568048095/unnamed" target="_blank" rel="noopener"><button class="btn-cta-main">▶ &nbsp;العب على Roblox الآن</button></a>
+          </div>
+          <div class="cta-reassurance"><span>مجاني تماماً</span><span class="reassure-sep"></span><span>بدون تسجيل مسبق</span><span class="reassure-sep"></span><span>متاح على جميع الأجهزة</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-layout">
+        <div>
+          <div class="footer-brand-name"><svg viewBox="0 0 32 28" fill="none" width="22" height="22"><path d="M4 22L2 8L10 14L16 4L22 14L30 8L28 22H4Z" fill="url(#fcg)"/><rect x="4" y="23" width="24" height="3" rx="1.5" fill="#B8860B"/><defs><linearGradient id="fcg" x1="2" y1="4" x2="30" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE55C"/><stop offset="100%" stop-color="#C8960C"/></linearGradient></defs></svg><span class="gold-text">اكاديميه الملك</span></div>
+          <p class="footer-brand-copy">أكاديمية ملكية نخبوية على منصة Roblox — حيث تبدأ رحلة القادة ويُصنع المستقبل بالجدارة والانضباط والإخلاص.</p>
+          <a href="https://www.roblox.com/games/101042568048095/unnamed" target="_blank" rel="noopener" class="footer-roblox-link">🎮 &nbsp;العب على Roblox</a>
+          <div class="footer-socials">
+            <a href="https://discord.gg/rDhfFy8Pma" target="_blank" rel="noopener" class="footer-soc-btn soc-discord">💬 Discord</a>
+            <a href="https://m.youtube.com/@AbasMEOW" target="_blank" rel="noopener" class="footer-soc-btn soc-yt">▶ YouTube</a>
+            <a href="https://www.roblox.com/games/101042568048095/unnamed" target="_blank" rel="noopener" class="footer-soc-btn soc-roblox">🎮 Roblox</a>
+          </div>
+        </div>
+        <div><div class="footer-col-title">التنقل</div><ul class="footer-col-links"><li><a href="#home">الرئيسية</a></li><li><a href="#about">من نحن</a></li><li><a href="#features">المميزات</a></li><li><a href="#rules">القوانين</a></li><li><a href="#teams">الفِرَق</a></li><li><a href="#stats">الإحصائيات</a></li><li><a href="#reviews">الآراء</a></li><li><a href="#contact">التواصل</a></li></ul></div>
+        <div><div class="footer-col-title">اللعبة</div><ul class="footer-col-links"><li><a href="https://www.roblox.com/games/101042568048095/unnamed" target="_blank">صفحة اللعبة</a></li><li><a href="#teams">نظام الرتب</a></li><li><a href="#teams">هيكل القيادة</a></li><li><a href="#rules">قواعد الأكاديمية</a></li></ul></div>
+        <div><div class="footer-col-title">المجتمع</div><ul class="footer-col-links"><li><a href="https://discord.gg/rDhfFy8Pma" target="_blank">Discord</a></li><li><a href="https://m.youtube.com/@AbasMEOW" target="_blank">YouTube</a></li><li><a href="https://www.roblox.com/games/101042568048095/unnamed" target="_blank">Roblox</a></li></ul></div>
+      </div>
+      <div class="footer-bottom-bar">
+        <p class="footer-copyright">© 2025 <span>اكاديميه الملك</span>. جميع الحقوق محفوظة.</p>
+        <div class="footer-legal"><a href="#">سياسة الخصوصية</a><a href="#">شروط الاستخدام</a></div>
+        <p class="footer-disclaimer">Not affiliated with Roblox Corporation.</p>
+      </div>
+    </div>
+  </footer>
+
+  </div><!-- /#main-site -->
+
+  <!-- ══ FIREBASE — module script (no onclick conflicts) ══ -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, orderBy, query }
+      from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyBrzej5EcbFC1EcO3RA9cWnHxAsequjj9U",
+      authDomain: "acka-ee67d.firebaseapp.com",
+      databaseURL: "https://acka-ee67d-default-rtdb.firebaseio.com",
+      projectId: "acka-ee67d",
+      storageBucket: "acka-ee67d.firebasestorage.app",
+      messagingSenderId: "573944788474",
+      appId: "1:573944788474:web:fa390a6bd93855f7dfe043"
+    });
+
+    const db = getFirestore(app);
+
+    /* Expose Firebase helpers globally so the regular script can use them */
+    window.__fb = { db, collection, addDoc, getDocs, query, orderBy };
+    window.dispatchEvent(new Event('firebase-ready'));
+  </script>
+
+  <!-- ══ MAIN SCRIPT — regular (all onclick functions live here) ══ -->
+  <script>
+    'use strict';
+
+    /* ══ USERNAME — saved to localStorage ══ */
+    let currentUsername = '';
+    const STORAGE_KEY = 'ak_username';
+
+    function initGate() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && saved.length >= 2) {
+        /* Show saved bar, hide input */
+        currentUsername = saved;
+        document.getElementById('gate-saved-bar').classList.add('show');
+        document.getElementById('gate-saved-avatar').textContent = saved.charAt(0).toUpperCase();
+        document.getElementById('gate-saved-name').textContent = saved;
+        document.getElementById('gate-input').style.display = 'none';
+        document.getElementById('gate-label').style.display = 'none';
+        document.getElementById('gate-btn').textContent = 'دخول ← ' + saved;
+        document.getElementById('gate-change-btn').style.display = 'inline-block';
+      }
+    }
+
+    function clearSaved() {
+      localStorage.removeItem(STORAGE_KEY);
+      currentUsername = '';
+      document.getElementById('gate-saved-bar').classList.remove('show');
+      document.getElementById('gate-input').style.display = '';
+      document.getElementById('gate-label').style.display = '';
+      document.getElementById('gate-input').value = '';
+      document.getElementById('gate-btn').textContent = 'دخول الأكاديمية ←';
+      document.getElementById('gate-change-btn').style.display = 'none';
+      document.getElementById('gate-input').focus();
+    }
+
+    function enterSite() {
+      const error = document.getElementById('gate-error');
+      error.textContent = '';
+
+      /* If already have saved username, use it directly */
+      if (currentUsername && currentUsername.length >= 2) {
+        launchSite(currentUsername);
+        return;
+      }
+
+      const val = document.getElementById('gate-input').value.trim();
+      if (!val || val.length < 2) { error.textContent = 'الاسم يجب أن يكون حرفين على الأقل.'; document.getElementById('gate-input').focus(); return; }
+      if (val.length > 32) { error.textContent = 'الاسم يجب أن يكون 32 حرفاً كحد أقصى.'; return; }
+
+      localStorage.setItem(STORAGE_KEY, val);
+      launchSite(val);
+    }
+
+    function launchSite(username) {
+      currentUsername = username;
+      document.getElementById('username-gate').style.display = 'none';
+      const site = document.getElementById('main-site');
+      site.style.display = 'block';
+      site.style.opacity = '0';
+      site.style.transition = 'opacity 0.5s ease';
+      setTimeout(() => { site.style.opacity = '1'; }, 10);
+
+      /* Update review form */
+      document.getElementById('form-username-display').textContent = currentUsername;
+      document.getElementById('form-avatar-letter').textContent = currentUsername.charAt(0).toUpperCase();
+
+      /* Init everything */
+      initParticles();
+      initNavbar();
+      initScrollReveal();
+      initCounters();
+
+      if (window.__fb) { loadReviews(); }
+      else { window.addEventListener('firebase-ready', loadReviews); }
+    }
+
+    function changeUser() {
+      clearSaved();
+      document.getElementById('username-gate').style.display = 'flex';
+      document.getElementById('main-site').style.display = 'none';
+    }
+
+    /* Enter on keydown */
+    document.getElementById('gate-input').addEventListener('keydown', e => { if (e.key === 'Enter') enterSite(); });
+
+    /* Init gate on page load */
+    initGate();
+
+    /* ══ RULES TABS ══ */
+    function switchTab(id, btn) {
+      document.querySelectorAll('.rules-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.rule-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    /* ══ STARS ══ */
+    let selectedStars = 0;
+    document.querySelectorAll('.star-pick').forEach(star => {
+      star.addEventListener('click', function() {
+        selectedStars = parseInt(this.dataset.val);
+        document.querySelectorAll('.star-pick').forEach((s, i) => s.classList.toggle('selected', i < selectedStars));
+      });
+      star.addEventListener('mouseenter', function() {
+        const val = parseInt(this.dataset.val);
+        document.querySelectorAll('.star-pick').forEach((s, i) => s.style.color = i < val ? 'var(--gold)' : 'rgba(255,215,0,0.25)');
+      });
+      star.addEventListener('mouseleave', function() {
+        document.querySelectorAll('.star-pick').forEach((s, i) => s.style.color = i < selectedStars ? 'var(--gold)' : 'rgba(255,215,0,0.25)');
+      });
+    });
+
+    document.getElementById('review-textarea').addEventListener('input', function() {
+      document.getElementById('char-count').textContent = this.value.length + ' / 400';
+    });
+
+    /* ══ FIREBASE REVIEWS ══ */
+    async function loadReviews() {
+      const grid = document.getElementById('reviews-grid');
+      grid.innerHTML = '<div class="reviews-loading">⏳ جاري تحميل الآراء...</div>';
+      try {
+        const { db, collection, getDocs, query, orderBy } = window.__fb;
+        const q = query(collection(db, 'reviews'), orderBy('ts', 'desc'));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          grid.innerHTML = '<div class="reviews-empty"><span class="reviews-empty-icon">💬</span>لا توجد آراء بعد — كن أول من يشارك رأيه!</div>';
+          return;
+        }
+        const reviews = [];
+        snap.forEach(doc => reviews.push(doc.data()));
+        grid.innerHTML = reviews.map((r, i) => renderReview(r, i)).join('');
+      } catch(e) {
+        console.error(e);
+        grid.innerHTML = '<div class="reviews-empty"><span class="reviews-empty-icon">⚠️</span>تعذّر تحميل الآراء.</div>';
+      }
+    }
+
+    function renderReview(r, idx) {
+      const stars = [1,2,3,4,5].map(i => `<span class="star ${i <= r.stars ? 'filled' : ''}">★</span>`).join('');
+      const date = new Date(r.ts).toLocaleDateString('ar-SA', { year:'numeric', month:'long', day:'numeric' });
+      const letter = r.username ? r.username.charAt(0).toUpperCase() : '؟';
+      return `<div class="review-card" style="animation-delay:${idx*0.06}s">
+        <div class="review-header">
+          <div class="review-avatar">${letter}</div>
+          <div class="review-meta">
+            <span class="review-username">${esc(r.username)}</span>
+            <span class="review-date">${date}</span>
+          </div>
+          <div class="review-stars">${stars}</div>
+        </div>
+        <p class="review-text">${esc(r.text)}</p>
+      </div>`;
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    async function submitReview() {
+      const btn = document.getElementById('review-submit-btn');
+      const successEl = document.getElementById('review-success');
+      const errorEl = document.getElementById('review-error-msg');
+      const textarea = document.getElementById('review-textarea');
+      const text = textarea.value.trim();
+      successEl.textContent = ''; errorEl.textContent = '';
+
+      if (!selectedStars) { errorEl.textContent = 'الرجاء اختيار تقييم بالنجوم.'; return; }
+      if (text.length < 10) { errorEl.textContent = 'الرأي يجب أن يكون 10 أحرف على الأقل.'; return; }
+      if (!window.__fb) { errorEl.textContent = 'Firebase لم يتحمل بعد، انتظر لحظة.'; return; }
+
+      btn.disabled = true; btn.textContent = 'جاري النشر...';
+      try {
+        const { db, collection, addDoc } = window.__fb;
+        await addDoc(collection(db, 'reviews'), {
+          username: currentUsername,
+          text,
+          stars: selectedStars,
+          ts: Date.now()
+        });
+        successEl.textContent = '✅ تم نشر رأيك بنجاح!';
+        textarea.value = '';
+        selectedStars = 0;
+        document.querySelectorAll('.star-pick').forEach(s => { s.classList.remove('selected'); s.style.color = 'rgba(255,215,0,0.25)'; });
+        document.getElementById('char-count').textContent = '0 / 400';
+        await loadReviews();
+      } catch(e) {
+        console.error(e);
+        errorEl.textContent = 'حدث خطأ أثناء النشر، حاول مجدداً.';
+      }
+      btn.disabled = false; btn.textContent = 'نشر الرأي ←';
+    }
+
+    /* ══ PARTICLES ══ */
+    function initParticles() {
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, particles = [];
+      function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+      resize(); window.addEventListener('resize', resize, { passive:true });
+      function rnd(a,b) { return a + Math.random()*(b-a); }
+      class Particle {
+        constructor() { this.reset(); }
+        reset() { this.x=rnd(0,W); this.y=rnd(0,H); this.vx=rnd(-0.18,0.18); this.vy=rnd(-0.35,-0.08); this.size=rnd(0.8,2.2); this.life=0; this.maxLife=rnd(180,380); this.hue=rnd(42,52); }
+        update() { this.x+=this.vx; this.y+=this.vy; this.life++; if(this.life>this.maxLife||this.y<-10) this.reset(); }
+        draw() { const p=this.life/this.maxLife; const a=p<0.2?(p/0.2):p>0.8?(1-(p-0.8)/0.2):1; ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fillStyle=`hsla(${this.hue},100%,65%,${a*0.7})`; ctx.fill(); }
+      }
+      for(let i=0;i<80;i++){const p=new Particle();p.life=Math.floor(Math.random()*p.maxLife);particles.push(p);}
+      (function loop(){ ctx.clearRect(0,0,W,H); particles.forEach(p=>{p.update();p.draw();}); requestAnimationFrame(loop); })();
+    }
+
+    /* ══ NAVBAR ══ */
+    function initNavbar() {
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 24), { passive:true });
+      const navAnchors = document.querySelectorAll('.nav-center a');
+      document.querySelectorAll('section[id]').forEach(s => {
+        new IntersectionObserver(entries => {
+          entries.forEach(e => { if(e.isIntersecting) navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id)); });
+        }, { rootMargin:'-38% 0px -58% 0px' }).observe(s);
+      });
+    }
+
+    /* ══ MOBILE MENU ══ */
+    let menuOpen = false;
+    function toggleMenu(btn) {
+      menuOpen = !menuOpen;
+      document.getElementById('mobileOverlay').classList.toggle('open', menuOpen);
+      btn.classList.toggle('open', menuOpen);
+      document.body.style.overflow = menuOpen ? 'hidden' : '';
+    }
+    function closeMenu() {
+      menuOpen = false;
+      document.getElementById('mobileOverlay').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ══ SCROLL REVEAL ══ */
+    function initScrollReveal() {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold:0.08, rootMargin:'0px 0px -40px 0px' });
+      document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+    }
+
+    /* ══ COUNTERS ══ */
+    function initCounters() {
+      function easeOut(t) { return 1-Math.pow(1-t,3); }
+      function animateVal(el, target, suffix, dur) {
+        const start = performance.now();
+        (function tick(now){ const p=Math.min((now-start)/dur,1); el.textContent=Math.round(easeOut(p)*target).toLocaleString('ar')+suffix; if(p<1)requestAnimationFrame(tick); })(start);
+      }
+      const grid = document.querySelector('.stats-grid');
+      if(grid) new IntersectionObserver(entries => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.querySelectorAll('.stat-val[data-target]').forEach(el => animateVal(el,parseInt(el.dataset.target),el.dataset.suffix||'',2000)); });
+      }, { threshold:0.3 }).observe(grid);
+    }
+  </script>
+</body>
+  </html>
